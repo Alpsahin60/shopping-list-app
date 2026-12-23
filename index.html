@@ -1,2 +1,69 @@
 <!DOCTYPE html>
-<html><head><meta http-equiv="refresh" content="0;url=Einkaufsliste.html"></head></html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Einkaufsliste fürs Handy. Funktioniert auch ohne Empfang.">
+  <meta name="theme-color" content="#ffd400">
+  <title>Einkaufsliste</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1>Einkaufsliste</h1>
+      <p id="summary" role="status"></p>
+    </div>
+    <button type="button" id="share" class="button" hidden>Liste teilen</button>
+  </header>
+
+  <form id="add-form" class="rail" novalidate>
+    <label for="entry">Produkt, zum Beispiel 500 g Mehl</label>
+    <div class="rail-row">
+      <input type="text" id="entry" maxlength="100" autocomplete="off" enterkeyhint="done">
+      <button type="submit" class="button button-strong">Hinzufügen</button>
+    </div>
+  </form>
+
+  <main class="shelf">
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <p id="empty" class="empty" hidden></p>
+    <ul id="open-items" aria-label="Noch zu kaufen"></ul>
+    <section id="cart" class="cart" aria-labelledby="cart-heading" hidden>
+      <div class="cart-head">
+        <h2 id="cart-heading">Im Wagen</h2>
+        <button type="button" id="remove-done" class="button">Gekauftes entfernen</button>
+      </div>
+      <ul id="done-items"></ul>
+    </section>
+    <noscript><p class="empty">Diese Seite braucht JavaScript.</p></noscript>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-heading">Eintrag ändern</h2>
+      <div class="field field-amount">
+        <label for="field-amount">Menge</label>
+        <input type="text" id="field-amount" name="amount" maxlength="16" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="field-name">Produkt</label>
+        <input type="text" id="field-name" name="name" maxlength="80" autocomplete="off" required aria-describedby="name-error">
+        <p id="name-error" class="field-error" hidden>Trag ein Produkt ein.</p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="button button-strong">Speichern</button>
+        <button type="button" id="editor-cancel" class="button">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,220 @@
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  src: url("fonts/sofia-sans-condensed-latin-wght-normal.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Sofia Sans Condensed";
+  src: url("fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Gelbe Regalschiene (rail) mit Preisschildern, darüber die Ware (shelf) */
+:root {
+  color-scheme: light dark;
+  --yellow: #ffd400;
+  --on-yellow: #1a1a1a;
+  --ground: light-dark(#ffffff, #1d2124);
+  --cart: light-dark(#e9edef, #2a3034);
+  --ink: light-dark(#1a1a1a, #f3f4f4);
+  --ink-soft: light-dark(#555d62, #aab3b8);
+  --line: light-dark(#cfd5d8, #414a50);
+  --field-line: light-dark(#7a8489, #87929a);
+  --red: light-dark(#b3001b, #ff9a9f);
+  --focus: light-dark(#1a1a1a, #ffd400);
+  --gutter: 1rem;
+
+  font-family: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.35;
+}
+
+* { box-sizing: border-box; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Auf dem Handy liegt das Eingabefeld unten in Reichweite des Daumens. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) var(--gutter) 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 { font-size: 1.75rem; font-weight: 850; line-height: 1.1; }
+#summary { min-height: 1.35em; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.shelf { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 0.5rem; }
+
+.rail {
+  order: 1;
+  padding: 0.625rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+
+.rail :focus-visible { outline-color: var(--on-yellow); }
+.rail label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.rail-row { display: flex; gap: 0.5rem; }
+
+.rail input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--on-yellow);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 1.25rem;
+}
+
+.button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--field-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover { border-color: var(--ink); }
+.button-strong { border-color: transparent; background: #1a1a1a; color: #ffffff; }
+.button-strong:hover { background: #3a3a3a; }
+
+.item { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem; min-height: 3.5rem; padding-right: 0.25rem; border-bottom: 1px solid var(--line); }
+
+.item-main {
+  display: flex;
+  flex: 1 1 6rem;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: 0.5rem 0.5rem 0.5rem var(--gutter);
+  cursor: pointer;
+}
+
+.item-main input { flex: none; width: 1.625rem; height: 1.625rem; margin: 0; accent-color: var(--focus); cursor: pointer; }
+.item-main:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: -4px; }
+.item-main input:focus-visible { outline: none; }
+.item-name { min-width: 0; font-size: 1.4375rem; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+
+.amount {
+  flex: none;
+  max-width: 7.5rem;
+  min-width: 3rem;
+  min-height: 2.5rem;
+  padding: 0.125rem 0.625rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-size: 1.375rem;
+  font-weight: 850;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.amount.is-unset { border: 1px dashed var(--field-line); background: transparent; color: var(--ink-soft); font-size: 1rem; font-weight: 500; }
+.amount:hover { background: light-dark(#e6bf00, #ffe45c); color: var(--on-yellow); }
+
+.remove { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 2px; background: transparent; color: var(--ink-soft); font-size: 2.25rem; line-height: 1; cursor: pointer; }
+.remove:hover { color: var(--red); }
+
+.empty { max-width: 28rem; padding: 2rem var(--gutter); font-size: 1.3125rem; }
+
+.cart { background: var(--cart); }
+.cart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.875rem var(--gutter) 0.625rem; }
+h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.cart .item:last-child { border-bottom: 0; }
+.cart .item-name { font-weight: 450; color: var(--ink-soft); text-decoration: line-through; }
+.item-amount { margin-left: auto; color: var(--ink-soft); }
+
+.notice { margin: var(--gutter); padding: 0.875rem 1rem; border: 2px solid var(--red); border-radius: 2px; }
+
+dialog {
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  padding: 1.25rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+dialog form { display: grid; gap: 1rem; }
+.field label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+.field input { width: 100%; min-height: 3rem; padding: 0.25rem 0.75rem; border: 1px solid var(--field-line); border-radius: 2px; background: var(--ground); color: var(--ink); font-size: 1.25rem; }
+.field-amount input { max-width: 10rem; font-weight: 850; }
+.field [aria-invalid="true"] { border: 2px solid var(--red); }
+.field-error { margin-top: 0.25rem; color: var(--red); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+dialog .button-strong { background: var(--yellow); color: var(--on-yellow); }
+dialog .button-strong:hover { background: light-dark(#e6bf00, #ffe45c); }
+
+.toast { order: 0; display: flex; background: var(--ink); color: var(--ground); }
+.toast p { flex: 1; min-width: 0; padding: 0.75rem var(--gutter); overflow-wrap: anywhere; }
+.toast button { flex: none; min-height: 3rem; padding: 0 var(--gutter); border: 0; background: transparent; color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.toast button:focus-visible { outline-color: var(--ground); outline-offset: -6px; }
+
+@media (min-width: 48rem) {
+  /* Als hohe Fläche würde das Gelb im Dunkeln blenden. */
+  :root {
+    --gutter: 1.5rem;
+    --panel: light-dark(#ffd400, #2a3034);
+    --on-panel: light-dark(#1a1a1a, #f3f4f4);
+    --cart: light-dark(#e9edef, #262c30);
+  }
+
+  body { display: grid; grid-template: "head shelf" auto "rail shelf" 1fr "toast toast" auto / 21rem minmax(0, 1fr); }
+  .head { grid-area: head; flex-direction: column; align-items: start; gap: 1rem; padding: 2rem var(--gutter) 1.5rem; border: 0; background: var(--panel); color: var(--on-panel); }
+  .head .button { border-color: var(--on-panel); color: var(--on-panel); }
+  .head .button:hover { background: var(--on-panel); color: light-dark(#ffffff, #1a1a1a); }
+  h1 { font-size: 2.5rem; color: light-dark(#1a1a1a, #ffd400); }
+  #summary { color: var(--on-panel); }
+  .rail { grid-area: rail; padding-top: 0; background: var(--panel); color: var(--on-panel); }
+  .rail :focus-visible { outline-color: var(--focus); }
+  .rail-row { flex-direction: column; }
+  .rail input { flex: none; width: 100%; }
+  .rail .button { align-self: start; min-height: 3rem; background: light-dark(#1a1a1a, #ffd400); color: light-dark(#ffffff, #1a1a1a); }
+  .shelf { grid-area: shelf; padding-top: 1.25rem; }
+  .shelf > * { max-width: 46rem; }
+  .cart { margin-top: 1.5rem; }
+  .toast { grid-area: toast; }
+  dialog { width: 26rem; margin: auto; padding: var(--gutter); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast > * { animation: appear 140ms ease-out; }
+  @keyframes appear { from { opacity: 0; } }
+}
+
+@media (forced-colors: active) {
+  .amount { border: 1px solid ButtonBorder; }
+}
